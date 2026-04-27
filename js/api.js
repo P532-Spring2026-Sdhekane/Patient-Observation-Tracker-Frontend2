@@ -1,7 +1,6 @@
 const BASE_URL =
   "https://patient-observation-tracker-backend-1.onrender.com/api";
 
-// Current acting user — set by the user-switcher in the nav (Change 3)
 var currentActingUser = "staff";
 
 async function apiRequest(method, path, body, extraHeaders) {
@@ -23,7 +22,6 @@ function actingUserHeader() {
   return { "X-Acting-User": currentActingUser };
 }
 
-// ── Patients ──────────────────────────────────────────────────────────────────
 function getPatients() {
   return apiRequest("GET", "/patients");
 }
@@ -40,7 +38,6 @@ function evaluateRulesApi(pid) {
   return apiRequest("POST", "/patients/" + pid + "/evaluate");
 }
 
-// ── Observations (C3: pass X-Acting-User) ─────────────────────────────────────
 function recordMeasurementApi(body) {
   return apiRequest(
     "POST",
@@ -56,7 +53,6 @@ function rejectObservationApi(id, body) {
   return apiRequest("POST", "/observations/" + id + "/reject", body);
 }
 
-// ── Catalogue ─────────────────────────────────────────────────────────────────
 function getPhenomenonTypes() {
   return apiRequest("GET", "/phenomenon-types");
 }
@@ -67,7 +63,6 @@ function getPhenomena(typeId) {
   return apiRequest("GET", "/phenomenon-types/" + typeId + "/phenomena");
 }
 
-// C4: body may include parentConceptId
 function createPhenomenonApi(typeId, body) {
   return apiRequest("POST", "/phenomenon-types/" + typeId + "/phenomena", body);
 }
@@ -82,12 +77,10 @@ function getRules() {
   return apiRequest("GET", "/rules");
 }
 
-// C1: body may include strategyType, weightsJson, threshold
 function createRuleApi(body) {
   return apiRequest("POST", "/rules", body);
 }
 
-// ── Logs ──────────────────────────────────────────────────────────────────────
 function getCommandLog() {
   return apiRequest("GET", "/command-log");
 }
@@ -95,14 +88,12 @@ function getAuditLog() {
   return apiRequest("GET", "/audit-log");
 }
 
-// C3: undo a command
 function undoCommandApi(entryId, username) {
   return apiRequest("POST", "/command-log/" + entryId + "/undo", {
     username: username,
   });
 }
 
-// ── Users (C3) ────────────────────────────────────────────────────────────────
 function getUsers() {
   return apiRequest("GET", "/users");
 }
